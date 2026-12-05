@@ -63,18 +63,18 @@ Running log of Trebuchet NNUE eval experiments (all SPRT-gated vs the current be
 After the corrected benchmarks showed Trebuchet AHEAD of pawnstar, we tried adopting the three techniques pawnstar
 has that Trebuchet lacked:
 1. **Checking-aware LMP/futility** (never prune checking quiets): SPRT **NEUTRAL** (−3.0 ± 14.1 @ 822 games,
-   cancelled). Trebuchet's SPSA-tuned margins already price in check-blind pruning; pawnstar needs the exemption
+   canceled). Trebuchet's SPSA-tuned margins already price in check-blind pruning; pawnstar needs the exemption
    because its cruder untuned pruning over-prunes. KEPT the infrastructure: `gives_check_fast` +
    `discovered_check_candidates` (differentially validated in legalcheck, 0 mismatches / 7.26M nodes, in CI) —
    reusable for future check-aware ideas (e.g. quiet checks in qsearch).
 2. **8MB eval cache** (2^20 × u64, key-high-bits verify ⇒ false hits impossible, Lazy-SMP-safe): **SHIPPED**
-   (2d7e581). Behaviour-identical, +0.1% (midgame) to +2.2% (endgame) nps — main win is qsearch stand-pat.
+   (2d7e581). Behavior-identical, +0.1% (midgame) to +2.2% (endgame) nps — main win is qsearch stand-pat.
 3. **TT-move-before-movegen** (hash-trusted TT move searched before generating; structural 4-compare guard
    instead of is_pseudo_legal): **REVERTED**. Two findings: (a) the speed win is ~ZERO — magic-bitboard movegen
-   isn't a real cost at TT-cutoff nodes; (b) it is NOT behaviour-identical — move scoring then runs AFTER the
+   isn't a real cost at TT-cutoff nodes; (b) it is NOT behavior-identical — move scoring then runs AFTER the
    TT subtree, so siblings get ordered with fresher killers/history (inherent tension: can't skip movegen AND
    score with pre-search state; killers could be snapshotted, the history tables can't). SPRT of the combined
-   change trended neutral-negative (−4.7 @ ~300 games, cancelled).
+   change trended neutral-negative (−4.7 @ ~300 games, canceled).
 
 **Meta-lesson: an engine's techniques don't transfer just because the engine is strong.** Pawnstar's tricks
 compensate for ITS weaknesses (crude LMR, no futility/SEE-prune/aspiration/corrhist). Trebuchet's tuned search
@@ -112,11 +112,11 @@ bench unchanged; node-identical to main with ob2. **Implementation trap that cos
 mirror flip must be applied in ALL THREE accumulator primitives (add/remove/move feature) — the first
 attempt flipped only move_feature, and nnuecheck caught millions of lane mismatches from startpos (both
 kings on e-file ⇒ both perspectives mirrored). The shard .npz caches bake in feature indices, so a feature
-contract change requires full refeaturisation (~2.5h, 16 shards; s08-s15 texts regenerate from
+contract change requires full refeaturization (~2.5h, 16 shards; s08-s15 texts regenerate from
 ~/pawnstar_nnue/data binpacks 13148/13227/13247/13349/13364/13381/13399/13419 with
 `bullet2text IN OUT 0 4` — maxRecords=0, **stride 4**; verified old row counts == ceil(records/4) — see
 scratchpad refeat_v5.sh). Long-running background jobs must be launched with `setsid nohup` so a Claude
-Code harness restart cannot kill them (the first refeaturisation run died this way mid-shard). Net
+Code harness restart cannot kill them (the first refeaturization run died this way mid-shard). Net
 km1 training on the same ob2 recipe; SPRT vs ob2 pending.
 
 **Embedded net + HCE removal (2026-07-28).** The shipped net is embedded into every binary at build time
@@ -131,7 +131,7 @@ Datagen self-play now emits NNUE-scored records by default (matters for phase 4)
 
 **King mirroring net (km1): +14.3 Elo fixed-depth SPRT over ob2, H1 accepted at 3,968 games (2026-07-28).**
 Phase 2 payoff: the ZNNUE5 mirrored architecture (PR #13) trained on the SAME 1.4B PlentyChess positions
-refeaturised under the mirrored contract, exact ob2 recipe (8 epochs, batch 32768, lr 1.2e-3, wdl 0.3).
+refeaturized under the mirrored contract, exact ob2 recipe (8 epochs, batch 32768, lr 1.2e-3, wdl 0.3).
 Val 0.014691 — project best (ob2 0.01483). LLR 2.96, 52.05%. Watch-out that resolved itself: a val-loss
 bump at epoch 5 (0.0155->0.0162) from streaming shard order recovered fully under lr decay by epoch 7 —
 don't panic-stop on a single-epoch val regression. Shipped as the embedded default (Makefile NET; bench

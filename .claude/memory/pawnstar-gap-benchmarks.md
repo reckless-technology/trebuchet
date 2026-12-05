@@ -12,7 +12,7 @@ metadata:
 4,000 games, +1787 =1998 -215, 69.65%, 95% +134.35 to +154.49 allowing for opening correlation (ICC 0.157,
 design effect 1.947; nominal +137.15 to +151.58). lin-0 (Ryzen 7 6800H, 8 physical cores), fastchess 1.8.2
 alpha, published release binaries frozen and re-hashed, no CI job alongside, 8+0.08, concurrency 7, paired
-colours, 306 lines (298 distinct positions) from the TSCP-derived set (`openings-stripped.epd`, SHA-256 `4ece22f7...`, the comment-stripped Pawnstar set the runF campaign used, before Pawnstar's present 6,433-position set), draw movenumber=40 movecount=8 score=20,
+colors, 306 lines (298 distinct positions) from the TSCP-derived set (`openings-stripped.epd`, SHA-256 `4ece22f7...`, the comment-stripped Pawnstar set the runF campaign used, before Pawnstar's present 6,433-position set), draw movenumber=40 movecount=8 score=20,
 resign movecount=3 score=600, Threads=1, Hash=64, own book off, game count fixed in advance. Evidence:
 `~/sprt/trebuchet-1.0-strength/` on lin-0; its STATUS.md leaves one thing open, 67 unforced Pawnstar moves with
 no info line, cause not established. Both sides played one net, SHA-256 `c8a29b328849cd1e...`: `pawnstar-v20.bin`
@@ -25,7 +25,7 @@ no info line, cause not established. Both sides played one net, SHA-256 `c8a29b3
   lower speed, not games.
 - **Comparisons with the July figures below do not attribute to any one cause:** machine, concurrency, both sides'
   nets, both engines' code and the openings all differ. Multi-thread was not re-measured, so +107.5 at 8 threads is
-  still July's figure on July's binaries, and nothing here generalises beyond this machine and time control.
+  still July's figure on July's binaries, and nothing here generalizes beyond this machine and time control.
 - **The "~+135" in older notes was `cap1`, not `cap2`:** it first appears on 2026-07-30 (`65c7e9f`, 800 games per
   book setup, +/-17) with the Makefile's `NET` at `cap1`, and `cap2` shipped on 2026-08-01. No game logs found.
 

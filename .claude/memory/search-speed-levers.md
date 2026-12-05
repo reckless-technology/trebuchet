@@ -18,17 +18,17 @@ misses).** So the biggest per-node lever is avoiding the *whole* make_move (copy
   reverse-delta unmake was byte-identical (bench 4068365, movecheck/perft/nnuecheck all pass) but **7-12% SLOWER
   with the net loaded** — unmake re-reads the FT columns (reverse deltas), doubling the expensive part to save a
   cheap memcpy. Accumulator-stack (option b) wouldn't help either: it still pays copy(2KB)+forward FT reads.
-  Design/notes: `scratchpad/make_unmake_design.md`. Don't retry unless the FT shrinks / cache behaviour changes.
+  Design/notes: `scratchpad/make_unmake_design.md`. Don't retry unless the FT shrinks / cache behavior changes.
 - **Lazy / deferred accumulator (dirty-piece) was tried and REVERTED (negative result, 2026-07-25): ~19% SLOWER
   with the net loaded** (2.65M→2.15M nps, identical node count; nnuecheck 0-mismatch + identical NNUE search
   node counts confirmed it was bit-exact). Recording feature deltas in a pending list and applying them only at
   eval time saves the FT reads only for nodes that never eval — but Trebuchet's search computes a static eval at
-  *most* nodes (RFP/futility/NMP/qsearch stand-pat), so they materialise anyway, and the per-node overhead
-  (delta recording + a bigger copy-make + the materialise indirection) hits EVERY node. Same root cause as
+  *most* nodes (RFP/futility/NMP/qsearch stand-pat), so they materialize anyway, and the per-node overhead
+  (delta recording + a bigger copy-make + the materialize indirection) hits EVERY node. Same root cause as
   make/unmake: the FT reads are unavoidable once you eval, and nearly every node evals. Don't retry unless a
   large fraction of nodes can be made to skip eval.
 
-Wins realised (both SPRT-gated):
+Wins realized (both SPRT-gated):
 - **Copy-free legality oracle + prune-before-make: +66 Elo** (2026-07-21, commit 4183763). The move loop used to
   copy-make EVERY pseudo-legal move to test legality, THEN prune it with LMP/futility/SEE — paying the FULL
   make_move (copy + FT-read incremental update) for moves never searched. Added `Position::is_legal_fast(m,
@@ -50,9 +50,9 @@ Wins realised (both SPRT-gated):
   An unrunnable code path earns nothing in-tree, so it was removed — revisit only with real AVX-512 silicon or
   a v4 CI runner (validate via nnuecheck 0-mismatch + node-count match vs AVX2). Also: **AVX-VNNI (present on
   this CPU) can't accelerate this net** — VNNI is int16xint16->int32 madd, but SCReLU is clamped^2 * weight
-  (int32 intermediates); VNNI would only help an int8-quantised net (a trainer/format change).
+  (int32 intermediates); VNNI would only help an int8-quantized net (a trainer/format change).
 
-More wins realised (2026-07-24, from the independent-review speed pass):
+More wins realized (2026-07-24, from the independent-review speed pass):
 - **AVX2-vectorized NNUE forward pass: +8.5 ± 5.8 Elo** (commit 851bb83). `nnue_evaluate`'s SCReLU dot was a
   scalar 512-wide loop run at every `evaluate()` (qsearch stand-pat + leaves). Vectorized: 16-wide int16 clamp
   → int32 widen → exact int32 clamped*weight → int64 term accumulation via `mul_epi32` (reads low-32 of each
@@ -60,7 +60,7 @@ More wins realised (2026-07-24, from the independent-review speed pass):
   count at fixed depth) → measured **+5.2%** at identical work (fixed-depth-18 time, pinned P-core). Lesson: the
   forward pass, though "only per-eval", is a real fraction of time with a net loaded; SIMD it.
 - **Position struct shrink 2464→2240 bytes** (commit bd0c9d3): mailbox `board[64]` as uint8 (not the 4-byte
-  Piece enum, −192) + packed scalars (−32). Behaviour-identical. NOTE: pure field *reordering* saves nothing —
+  Piece enum, −192) + packed scalars (−32). Behavior-identical. NOTE: pure field *reordering* saves nothing —
   the accumulator's `_Alignas(32)` rounds the struct to a 32-byte multiple, so removed internal padding just
   becomes trailing padding; the mailbox WIDTH is the lever. The accumulator's 2048 bytes of int16 `values` are
   irreducible (they hold feature-column sums that overflow int8 — the accumulator can NOT be int8; only the

@@ -347,7 +347,7 @@ def check_cli_misc(gate):
                 and "test91" in out and "test60" in out
                 and "GNU General Public License" in out
                 and "THIRD-PARTY-NOTICES.md" in out)
-        gate.report(status == 0 and owed, spelling, "the ODbL + GPL notices", "(source, both licences, the runs)")
+        gate.report(status == 0 and owed, spelling, "the ODbL + GPL notices", "(source, both licenses, the runs)")
     # The same notice over the protocol, which is how a GUI or a harness asks for it; the engine carries on
     # afterwards, so the command is pure printing.
     lines = gate.session([("license", r"storage\.lczero\.org"), ("isready", r"^readyok$")])
