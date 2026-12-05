@@ -9,14 +9,13 @@ written from scratch rather than ported — evaluating with the shared Reckless 
 
 The source code was written by Claude Code under the close supervision and direction of Jonny Reckless.
 
-Trebuchet pairs a modern alpha-beta search — iterative deepening, principal-variation search, a lockless
-transposition table, the full pruning/reduction stack, and Lazy SMP — with a king-bucketed neural
-network evaluation: the **shared Reckless NNUE**, which every chess engine in the organization now
-evaluates with, trained on Leela Chess Zero self-play data. The network shape is Trebuchet's own design,
-measured here; the weights it ships come from the shared trainer in
-[`nnue-training`](https://github.com/reckless-technology/nnue-training), and the nets it shipped before
-the release then numbered 3.0.0 were trained on PlentyChess positions — see
-[Provenance of earlier networks](NNUE_TRAINING.md#provenance-of-earlier-networks).
+Trebuchet pairs a modern alpha-beta search — iterative deepening, principal-variation search, a lockless transposition
+table, the full pruning/reduction stack, and Lazy SMP — with a king-bucketed neural network evaluation: the **shared
+Reckless NNUE**, which all four of the organization's NNUE engines (the three Pawnstars and Trebuchet) evaluate with,
+trained on Leela Chess Zero self-play data. The network shape is Trebuchet's own design, measured here; the weights it
+ships come from the shared trainer in [`nnue-training`](https://github.com/reckless-technology/nnue-training), and the
+nets it shipped before the release then numbered 3.0.0 were trained on PlentyChess positions — see [Provenance of
+earlier networks](NNUE_TRAINING.md#provenance-of-earlier-networks).
 
 Goals for the project were:
 - Keep the source code relatively small and simple.
@@ -437,13 +436,13 @@ published, textbook techniques every strong engine does — bitboards, magic bit
 tables, null-move/LMR/futility pruning, SEE, NNUE, Lazy SMP (see the
 [Chess Programming Wiki](https://www.chessprogramming.org)) — implemented independently.
 
-- **NNUE network:** the shape Trebuchet designed and measured (king-bucketed, horizontally-mirrored
-  768×8→1024→8 SCReLU), now the **shared Reckless NNUE** that every engine in the organization evaluates with,
-  in the `RNNUE1` container they all read. **The network shipped since the release then numbered 3.0.0
-  (`nets/reckless-lc0-runf-sb870.nnue`) is trained entirely on Leela Chess Zero self-play data**, and comes
-  from the shared Reckless NNUE training pipeline (`nnue-training`) rather than from any trainer of
-  this engine's own — which is why its file name says `reckless-lc0`, the pipeline and the data, and not this
-  engine's. No other engine's **code** is included or derived.
+- **NNUE network:** the shape Trebuchet designed and measured (king-bucketed, horizontally-mirrored 768×8→1024→8
+  SCReLU), now the **shared Reckless NNUE** that the four NNUE engines evaluate with (Stoopid Chess's evaluation is
+  hand-crafted by design), in the `RNNUE1` container they all read. **The network shipped since the release then
+  numbered 3.0.0 (`nets/reckless-lc0-runf-sb870.nnue`) is trained entirely on Leela Chess Zero self-play data**, and
+  comes from the shared Reckless NNUE training pipeline (`nnue-training`) rather than from any trainer of this engine's
+  own — which is why its file name says `reckless-lc0`, the pipeline and the data, and not this engine's. No other
+  engine's **code** is included or derived.
 
   **Training-data attribution (ODbL 1.0).** That data is published at
   <https://storage.lczero.org/files/training_data/> under the **Open Database License 1.0**, with its
