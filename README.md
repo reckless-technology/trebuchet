@@ -477,9 +477,9 @@ tables, null-move/LMR/futility pruning, SEE, NNUE, Lazy SMP (see the
 
 ## License
 
-Trebuchet is free software licensed under the **GNU General Public License v3.0 or later** (see
+Trebuchet is free software licensed under the **GNU General Public License, version 3 only** (see
 [LICENSE](LICENSE)). Copyright © 2026 Jonny Reckless. You may use, modify, and redistribute it under the
-terms of the GPL; derivative works must remain open under the same license.
+terms of the GPL, version 3 only; derivative works must remain open under the same license.
 
 Third-party notices are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), which ships in every release
 archive and is printed by `./build/trebuchet license`. Chief among them: the network embedded in every binary

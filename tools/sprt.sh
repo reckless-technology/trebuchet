@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Jonny Reckless
 # Self-play / cross-engine SPRT via fastchess (cutechess-cli is not installed on this box). Measures the
 # Elo of a change: a candidate engine/net vs a baseline. Works for:

@@ -1,6 +1,6 @@
 # Third-party notices
 
-Trebuchet itself is free software under the **GNU General Public License v3.0 or later** — see
+Trebuchet itself is free software under the **GNU General Public License, version 3 only** — see
 [LICENSE](LICENSE). This file is the single home for the notices Trebuchet owes for third-party material it
 ships or embeds, and for the attributions it keeps on the record. It is shipped in every release archive
 beside the engine, and `trebuchet license` prints the training-data notice from the binary itself - as a CLI
@@ -46,7 +46,7 @@ URLs for each shard it writes.
   license's share-alike reaches derivative *databases*, not Produced Works made from one.
 - The network is **not** GPL merely because GPLv3 code was used to train it or reads it. Training weights is
   not a derivative work of the training program, and the weights are a data file the engine loads; Trebuchet's
-  *source code* is GPLv3-or-later, and that is a separate matter from the network's status.
+  *source code* is GPLv3-only, and that is a separate matter from the network's status.
 - The network was **not** trained in this repository. Trebuchet has no trainer of its own: the trainers, the
   architecture and the `RNNUE1` container live in
   [`nnue-training`](https://github.com/reckless-technology/nnue-training), the single source for the
@@ -65,7 +65,7 @@ measurements.
 `src/uci.c` carries the 128-position `standard.epd` perft suite from Ethereal
 (<https://github.com/AndyGrant/Ethereal>) — FENs with their known-correct node counts, used as movegen
 reference data by `./build/trebuchet perft`. Ethereal is licensed GPL-3.0, which is compatible with Trebuchet's
-GPL-3.0-or-later. **No Ethereal code is included or derived**: only the test positions and their expected
+GPL-3.0-only. **No Ethereal code is included or derived**: only the test positions and their expected
 counts.
 
 ---
@@ -104,7 +104,7 @@ shares no source code with any other engine.
 ## 5. What is and is not third-party code here
 
 Stated from the tree rather than from habit. Every file in `src/` and `datagen/` carries
-`SPDX-License-Identifier: GPL-3.0-or-later`, there is no other SPDX identifier anywhere in the repository,
+`SPDX-License-Identifier: GPL-3.0-only`, there is no other SPDX identifier anywhere in the repository,
 and nothing is vendored: `src/generated/*.inc` are produced from this repository's own
 `tools/generate_tables.py`. The engine links the C runtime, `libm` and the platform's threads and nothing
 else, so **no third-party code is redistributed in a release**.
@@ -114,7 +114,7 @@ training positions (section 1), Ethereal's perft reference counts (section 2) an
 specification's 781-value random array (section 3), the last two compiled into the binary.
 
 The net and book tools in `tools/` need Python — and nothing else: every one of them is **stdlib-only**,
-including `tools/rnnue1.py`, which is a verbatim copy of `nnue-training/spec/rnnue1.py` (GPL-3.0-or-later,
+including `tools/rnnue1.py`, which is a verbatim copy of `nnue-training/spec/rnnue1.py` (GPL-3.0-only,
 Copyright (C) 2026 Jonny Reckless, the same license and author as this repository, so it is a sibling copy
 and not third-party material). No release ships those tools and no binary links them, so Python is a
 build-time dependency of a developer's machine, not material Trebuchet distributes. The trainers that need
