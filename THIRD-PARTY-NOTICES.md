@@ -23,7 +23,7 @@ License 1.0 (ODbL-1.0)**, <http://opendatacommons.org/licenses/odbl/1.0/>, with 
 **Database Contents License 1.0 (DbCL-1.0)**, <http://opendatacommons.org/licenses/dbcl/1.0/>.
 
 A trained network is a **Produced Work** under ODbL 1.0, and distributing a Produced Work obliges a notice
-naming the source database and its licence. That notice is this:
+naming the source database and its license. That notice is this:
 
 > Position data from the Leela Chess Zero self-play training data
 > (https://storage.lczero.org/files/training_data/), run test91, used under the Open Database
@@ -36,14 +36,14 @@ naming the source database and its licence. That notice is this:
 One line per run, because a notice naming only one of the two runs the pool was drawn from is an
 incomplete notice. The pool behind the shipped network was **62.83 % `test91`** and **37.17 % `test60`**.
 Each line is the one the extractor in the shared Reckless NNUE pipeline writes into every shard's `.meta`
-provenance sidecar, which records the source name, the source home, the run, and both licences with their
+provenance sidecar, which records the source name, the source home, the run, and both licenses with their
 URLs for each shard it writes.
 
 **What the obligation is, and what it is not.**
 
 - The obligation is **the notice**. ODbL 1.0 does **not** require the network itself to be licensed under
   ODbL, and `nets/reckless-lc0-runf-sb870.nnue` is **not** ODbL-licensed: it is a Produced Work, and the
-  licence's share-alike reaches derivative *databases*, not Produced Works made from one.
+  license's share-alike reaches derivative *databases*, not Produced Works made from one.
 - The network is **not** GPL merely because GPLv3 code was used to train it or reads it. Training weights is
   not a derivative work of the training program, and the weights are a data file the engine loads; Trebuchet's
   *source code* is GPLv3-or-later, and that is a separate matter from the network's status.
@@ -115,7 +115,7 @@ specification's 781-value random array (section 3), the last two compiled into t
 
 The net and book tools in `tools/` need Python — and nothing else: every one of them is **stdlib-only**,
 including `tools/rnnue1.py`, which is a verbatim copy of `nnue-training/spec/rnnue1.py` (GPL-3.0-or-later,
-Copyright (C) 2026 Jonny Reckless, the same licence and author as this repository, so it is a sibling copy
+Copyright (C) 2026 Jonny Reckless, the same license and author as this repository, so it is a sibling copy
 and not third-party material). No release ships those tools and no binary links them, so Python is a
 build-time dependency of a developer's machine, not material Trebuchet distributes. The trainers that need
 PyTorch are in `nnue-training` and are not in this tree at all.
@@ -123,6 +123,6 @@ PyTorch are in `nnue-training` and are not in this tree at all.
 **On bullet, and why no MIT notice is owed here.** `./build/trebuchet-bullet2text` (`datagen/datagen.c`)
 reads the 32-byte `bulletformat::ChessBoard` record that the [bullet](https://github.com/jw1912/bullet)
 trainer writes. That is **format compatibility, independently implemented from the record layout** — no
-bullet code is included, derived from or linked here, so bullet's MIT licence attaches nothing to this
+bullet code is included, derived from or linked here, so bullet's MIT license attaches nothing to this
 repository. (`nnue-training`, which does start two files from bullet's own examples, carries the MIT
 notice bullet is owed; it is owed there and not here.)
