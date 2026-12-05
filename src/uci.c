@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Jonny Reckless
 /**
  * @file
@@ -779,7 +779,7 @@ static void print_notices(void)
 {
     printf("Trebuchet %s - an independent UCI chess engine.\n", TREBUCHET_VERSION_STRING);
     printf("Copyright (C) 2026 Jonny Reckless.\n");
-    printf("Free software under the GNU General Public License v3.0 or later (see LICENSE);\n");
+    printf("Free software under the GNU General Public License, version 3 only (see LICENSE);\n");
     printf("there is NO WARRANTY, to the extent permitted by law.\n\n");
     printf("NNUE training data - attribution required by the Open Database License 1.0:\n\n");
     printf("  Position data from the Leela Chess Zero self-play training data\n");
@@ -800,7 +800,7 @@ static void print_notices(void)
     printf("(https://github.com/AndyGrant/Ethereal, GPL-3.0; test data only, no code); the Polyglot key\n");
     printf("constants are the public book-format specification's (http://hgm.nubati.net/book_format.html).\n");
     printf("The embedded opening book is built from Trebuchet's own self-play. No third-party code is\n");
-    printf("redistributed: every file of this engine is GPL-3.0-or-later and nothing is vendored. The\n");
+    printf("redistributed: every file of this engine is GPL-3.0-only and nothing is vendored. The\n");
     printf("full text of every notice:\n");
     printf("THIRD-PARTY-NOTICES.md, shipped in every release archive.\n");
     fflush(stdout);

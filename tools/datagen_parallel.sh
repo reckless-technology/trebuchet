@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Jonny Reckless
 # Fan self-play data generation out across CPU cores. Each worker is an independent ./build/trebuchet-datagen
 # process (built by `make datagen`) with its own seed, writing one shard. Trebuchet generates its own dataset

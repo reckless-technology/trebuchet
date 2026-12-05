@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Jonny Reckless
 #
 # Pre-commit hook: reject a commit made under any identity but Jonny Reckless <jonny@recklesstechnology.com> -

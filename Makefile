@@ -239,7 +239,7 @@ doc:
 
 # Download a free Polyglot opening book (no book is committed; books/ is gitignored). This is
 # performance.bin (~93k positions) as shipped in the GPL-3.0 python-chess repo, license-compatible with
-# Trebuchet's own GPL-3.0-or-later; original source is the free WBEC-Ridderkerk collection. Idempotent: a
+# Trebuchet's own GPL-3.0-only; original source is the free WBEC-Ridderkerk collection. Idempotent: a
 # correct existing copy is left untouched. Then: setoption name BookFile value $(BOOK) / OwnBook true.
 BOOK     = books/performance.bin
 BOOK_URL = https://raw.githubusercontent.com/niklasf/python-chess/master/data/polyglot/performance.bin
