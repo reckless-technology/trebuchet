@@ -18,7 +18,7 @@ for role in AUTHOR COMMITTER; do
     fi
 done
 
-# Prefer the clang-format version CI pins, so local and CI agree. That is 23.1.5 org-wide since 2026-12-08 (22.1.8 from
+# Prefer the clang-format version CI pins, so local and CI agree. That is 23.1.5 org-wide since 2026-12-09 (22.1.8 from
 # 2026-09-26, 18 before that; a leftover clang-format-18 earlier in this list used to win here
 # silently). Plain `clang-format` is the PyPI wheel on a development machine.
 CF=""

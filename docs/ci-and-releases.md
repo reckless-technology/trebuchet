@@ -27,7 +27,7 @@ A versioned pre-commit hook (`.githooks/pre-commit`, enabled via `make hooks`) r
 
 **Use clang-format 23.1.5.** `make format` runs whatever `clang-format` is first on your PATH, and the
 major version matters: a different one restyles code that is already correct, and then the hook refuses
-files that were fine. The organization standardized on 23.1.5 on 2026-12-08 (22.1.8 from 2026-09-26, whose move
+files that were fine. The organization standardized on 23.1.5 on 2026-12-09 (22.1.8 from 2026-09-26, whose move
 needed no reformat here; apt's `clang-format-18` is *not* it, and on Linux `~/.local/bin`
 must precede `/usr/bin` for the right one to win). See `reckless-technology/claude-skills`, skill
 `reckless-working-practice`.
