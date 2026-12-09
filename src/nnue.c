@@ -53,11 +53,11 @@ enum
  * file refuse rather than play. See the `reckless-nnue` skill for the specification. */
 enum
 {
-    NET_FORMAT_VERSION      = IS_KING_MIRRORING_ENABLED ? 2 : 1, ///< 2 = mirrored map + output heads
-    NET_HEADER_BYTES        = 64,                                ///< lets a later version extend the header
-    NET_FLAG_KING_MIRRORING = 0x01,                              ///< flags bit 0: horizontal king mirroring
-    NET_FLAGS               = IS_KING_MIRRORING_ENABLED ? NET_FLAG_KING_MIRRORING : 0,
-    NET_ACTIVATION_SCRELU   = 0, ///< activation 0: clamp(x, 0, QA), which the output dot then squares
+    NET_FORMAT_VERSION = IS_KING_MIRRORING_ENABLED ? 2 : 1, ///< 2 = mirrored map + output heads
+    NET_HEADER_BYTES        = 64,                           ///< lets a later version extend the header
+    NET_FLAG_KING_MIRRORING = 0x01,                         ///< flags bit 0: horizontal king mirroring
+    NET_FLAGS = IS_KING_MIRRORING_ENABLED ? NET_FLAG_KING_MIRRORING : 0,
+    NET_ACTIVATION_SCRELU = 0, ///< activation 0: clamp(x, 0, QA), which the output dot then squares
     /// The payload's four sections, in the order they are stored: three int16 arrays then one int32 per
     /// output bucket, tightly packed with nothing after them. 12,617,760 bytes at this shape.
     NET_INT16_ELEMENTS = INPUT_FEATURES * HIDDEN_SIZE + HIDDEN_SIZE + NNUE_OUTPUT_BUCKETS * 2 * HIDDEN_SIZE,
