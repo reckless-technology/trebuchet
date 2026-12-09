@@ -15,5 +15,5 @@ One line per memory. Full content lives in the linked file.
 - [sprt-progress-reporting](sprt-progress-reporting.md) — SPRTs report progress live; pin Threads/Hash/OwnBook explicitly on both engines
 - [windows-bench-speed](windows-bench-speed.md) — Windows is not slower: the "gap" was E-cores, the 1024 net and v2's missing AVX2; how to measure fairly
 
-- Naming, clang-format (org-wide pin **22.1.8** since 2026-09-26), the `pgrep -f` self-match trap and the
+- Naming, clang-format (org-wide pin **23.1.5** since 2026-12-08, 22.1.8 before), the `pgrep -f` self-match trap and the
   simple-config preference moved to `reckless-technology/claude-skills`, skill `reckless-working-practice` — none of them were about Trebuchet

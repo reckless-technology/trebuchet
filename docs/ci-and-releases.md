@@ -7,7 +7,7 @@ Moved out of `CLAUDE.md` (issue #90). Read the section you need.
 **Setting up a machine.** `tools/setup-dev.ps1` (Windows) and `tools/setup-dev.sh` (Linux, macOS) install what
 building, testing, debugging and formatting need - on Windows MSYS2 at `C:\msys64` with its CLANG64 clang, lld,
 compiler-rt, llvm-tools, python and gdb, and make, git and zip; on Linux apt's clang, make, python3, git, zip and gdb;
-on macOS Xcode's command-line tools - plus clang-format 22.1.8 through uv, the git hooks and the recommended VS Code
+on macOS Xcode's command-line tools - plus clang-format 23.1.5 through uv, the git hooks and the recommended VS Code
 extensions, checking each first, so they are safe to run again; `-Check` / `--check` only reports. In VS Code they
 are the `setup environment` and `check environment` tasks. There is no training environment to install here any
 more: the trainers live in `nnue-training`, which carries its own `pytorch/requirements.txt`.
@@ -16,7 +16,7 @@ more: the trainers live in `nnue-training`, which carries its own `pytorch/requi
 
 CI (`.github/workflows/ci.yml`), `macos-check.yml` and the release run on GitHub-hosted runners, free for a public
 repository, their images pinned by version (`ubuntu-24.04`, `windows-2025`, `macos-15`); each job installs what it
-needs (apt's clang and LLVM, MSYS2's CLANG64 through `msys2/setup-msys2`, clang-format 22.1.8 from PyPI).
+needs (apt's clang and LLVM, MSYS2's CLANG64 through `msys2/setup-msys2`, clang-format 23.1.5 from PyPI).
 
 `main` is protected (ruleset: PR required, all four CI checks green on a branch up to date with `main`, no force
 pushes). Land changes via branch → `gh pr create` → `gh pr merge --rebase` (never squash or a merge commit: GitHub
@@ -25,10 +25,10 @@ would commit as itself); direct pushes to main are rejected.
 A versioned pre-commit hook (`.githooks/pre-commit`, enabled via `make hooks`) rejects commits whose staged
 `src/*.{c,h}` are not clang-format-clean — always keep sources formatted (run `make format`).
 
-**Use clang-format 22.1.8.** `make format` runs whatever `clang-format` is first on your PATH, and the
+**Use clang-format 23.1.5.** `make format` runs whatever `clang-format` is first on your PATH, and the
 major version matters: a different one restyles code that is already correct, and then the hook refuses
-files that were fine. The organization standardized on 22.1.8 on 2026-09-26 (Trebuchet's tree measured clean
-under it, so no reformat was needed here; apt's `clang-format-18` is *not* it, and on Linux `~/.local/bin`
+files that were fine. The organization standardized on 23.1.5 on 2026-12-08 (22.1.8 from 2026-09-26, whose move
+needed no reformat here; apt's `clang-format-18` is *not* it, and on Linux `~/.local/bin`
 must precede `/usr/bin` for the right one to win). See `reckless-technology/claude-skills`, skill
 `reckless-working-practice`.
 

@@ -42,7 +42,7 @@ python3 tools/stamp_net.py <net>    # (re)stamp a weight payload into the shared
 make baseline   # snapshot ./build/trebuchet -> ./build/trebuchet-base
 tools/sprt.sh [rounds]   # self-play SPRT vs ./build/trebuchet-base (engines via CAND/BASE, not argv)
 make tables     # regenerate src/generated/*.inc (Zobrist, ln, geometry, magics): deliberate
-make format     # clang-format all sources in place (22.1.8 first on PATH: a different major restyles clean code)
+make format     # clang-format all sources in place (23.1.5 first on PATH: a different major restyles clean code)
 make get-book   # download a free Polyglot book -> books/ (gitignored)
 ```
 
