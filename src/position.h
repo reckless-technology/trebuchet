@@ -49,13 +49,13 @@ typedef struct Position
     // reversible plies and FEN gives it as any integer - and it feeds the >=100 draw test and the repetition
     // window, so a narrower one that wraps (a byte, at 256) silently loses the fifty-move draw and prints a wrong
     // clock. full_move is FEN-output only and fits any game in 16 bits.
-    Color  color_to_move;             ///< side to move
-    Square ep_square;                 ///< en-passant TARGET square (0..63), or NO_SQUARE when no ep is possible
-    Square king_location[NUM_COLORS]; ///< king square per color (0 if kingless), maintained by add_piece/move_piece
-    int    half_move;                 ///< 50-move clock (plies, 0..POSITION_HALF_MOVE_MAX from FEN); resets on a pawn
-                                      ///< move or capture
-    uint16_t full_move;               ///< full-move number (FEN output only)
-    uint8_t  castling_rights;         ///< castling-rights bitmask (CR_*)
+    Color    color_to_move;             ///< side to move
+    Square   ep_square;                 ///< en-passant TARGET square (0..63), or NO_SQUARE when no ep is possible
+    Square   king_location[NUM_COLORS]; ///< king square per color (0 if kingless), maintained by add_piece/move_piece
+    int      half_move;                 ///< 50-move clock (plies, 0..POSITION_HALF_MOVE_MAX from FEN); resets on a pawn
+                                        ///< move or capture
+    uint16_t full_move;                 ///< full-move number (FEN output only)
+    uint8_t  castling_rights;           ///< castling-rights bitmask (CR_*)
 
     /// NNUE accumulator, maintained incrementally in add_piece/remove_piece/move_piece (only when a net is loaded).
     /// Copy-make copies it to the child, which make_move then updates by the moved/captured/promoted deltas.
