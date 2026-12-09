@@ -10,7 +10,7 @@ jobs:
   # Every job runs on a GitHub-hosted runner, free for a public repository, its image pinned by version
   # (ubuntu-24.04, windows-2025) rather than -latest, so a new image arrives by a change here. Each job installs what
   # it needs: Ubuntu 24.04's clang (and its LLVM tools) from apt, MSYS2's CLANG64 toolchain through setup-msys2, and
-  # clang-format 22.1.8 from PyPI.
+  # clang-format 23.1.5 from PyPI.
 
   # Build + run the correctness gates on Linux and Windows, and upload the binaries as artifacts (for a look at a
   # commit's build; releases are built from nothing by release.yml on a pushed vMAJOR.MINOR tag, and signed).
@@ -203,15 +203,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # clang-format is version-sensitive - a different major restyles code that is already correct - so the
-      # version is pinned to the organization's 22.1.8 (see reckless-technology/claude-skills, skill
-      # reckless-working-practice). Not apt: Ubuntu carries no clang-format-22, and the PyPI wheel is what the
+      # version is pinned to the organization's 23.1.5 (see reckless-technology/claude-skills, skill
+      # reckless-working-practice). Not apt: Ubuntu carries no clang-format-23, and the PyPI wheel is what the
       # development machines run, so CI and a developer's pre-commit hook agree. It goes into a venv of the job's own,
       # ahead of the image's clang-format on the PATH.
-      - name: clang-format 22.1.8, from PyPI
+      - name: clang-format 23.1.5, from PyPI
         run: |
           venv="$RUNNER_TEMP/clang-format-venv"
           python3 -m venv "$venv"
-          "$venv/bin/pip" install --quiet 'clang-format==22.1.8'
+          "$venv/bin/pip" install --quiet 'clang-format==23.1.5'
           echo "$venv/bin" >> "$GITHUB_PATH"
       - name: Check formatting (repo .clang-format)
         run: |

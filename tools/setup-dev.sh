@@ -11,7 +11,7 @@
 #     git, zip and the debugger: apt's clang make python3 git zip gdb curl; on macOS Xcode's command-line tools, which
 #     carry all of them and lldb in gdb's place
 #   - uv, from Astral's release archive (its SHA-256 the one published beside it), into ~/.local/bin
-#   - clang-format 22.1.8 through uv, the one version the pre-commit hook and CI's format gate accept
+#   - clang-format 23.1.5 through uv, the one version the pre-commit hook and CI's format gate accept
 #   - the repo's git hooks (core.hooksPath .githooks) and the VS Code extensions .vscode/extensions.json recommends
 #   - no training environment: the NNUE trainers live in reckless-technology/nnue-training, which carries its own
 #     requirements; every Python tool left in tools/ here is stdlib-only
@@ -33,7 +33,7 @@ for arg in "$@"; do
     esac
 done
 
-clang_format_version=22.1.8 # CI's format gate (.github/workflows/ci.yml) and the pre-commit hook
+clang_format_version=23.1.5 # CI's format gate (.github/workflows/ci.yml) and the pre-commit hook
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Helpers (the same in every reckless-technology repo's setup script).
@@ -125,7 +125,7 @@ install_vscode_extensions() {
     done
 }
 
-# The version a clang-format reports ("clang-format version 22.1.8 (...)"), or nothing.
+# The version a clang-format reports ("clang-format version 23.1.5 (...)"), or nothing.
 clang_format_version_of() { "$1" --version 2>/dev/null | sed -n 's/.*version \([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*/\1/p' | head -1; }
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -162,7 +162,7 @@ else
     add_to_path "$uv_bin"
 fi
 
-# clang-format 22.1.8, the first on the PATH: what the pre-commit hook and make format find. A different version
+# clang-format 23.1.5, the first on the PATH: what the pre-commit hook and make format find. A different version
 # restyles code that is already clean, and the hook then skips its check. apt's clang-format-18 is not it, and on Linux
 # ~/.local/bin must come before /usr/bin.
 cf_version=""

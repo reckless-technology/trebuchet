@@ -32,7 +32,7 @@ portable; `-march=native` is for local dev — a release build would fan out per
 **Setting up a machine.** `tools/setup-dev.ps1` (Windows) and `tools/setup-dev.sh` (Linux, macOS) install what
 building, testing, debugging and formatting need - on Windows MSYS2 at `C:\msys64` with its CLANG64 clang, lld,
 compiler-rt, llvm-tools, python and gdb, and make, git and zip; on Linux apt's clang, make, python3, git, zip and gdb;
-on macOS Xcode's command-line tools - plus clang-format 22.1.8 through uv, the git hooks and the recommended VS Code
+on macOS Xcode's command-line tools - plus clang-format 23.1.5 through uv, the git hooks and the recommended VS Code
 extensions, checking each first, so they are safe to run again; `-Check` / `--check` only reports. In VS Code they
 are the `setup environment` and `check environment` tasks. There is no training environment to install here any
 more — the trainers live in `nnue-training`, which carries its own `pytorch/requirements.txt`.
@@ -53,7 +53,7 @@ make get-book        # download a free Polyglot opening book -> books/ (gitignor
 make tables          # regenerate the committed constant tables (src/generated/*.inc: Zobrist, Q28 ln,
                      #   bitboard geometry, magic multipliers) — a
                      #   deliberate step, never a build side effect; the bench signature guards the values
-make format          # clang-format all sources in place (src/ and datagen/) — use clang-format 22.1.8
+make format          # clang-format all sources in place (src/ and datagen/) — use clang-format 23.1.5
 make hooks           # install the clang-format pre-commit hook (once per clone; core.hooksPath -> .githooks)
 make doc             # -> doc/html/index.html (Doxygen API reference)
 make clean           # remove build outputs (binaries + doc/html)

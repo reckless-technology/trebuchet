@@ -16,7 +16,7 @@
     - in its CLANG64 environment: clang, lld, compiler-rt (the sanitizers of make debug), llvm-tools (llvm-cov and
       llvm-profdata), python (the Makefile's table and embedding scripts), gdb, and make, git and zip
     - uv, from Astral's release archive (its SHA-256 the one published beside it), into %USERPROFILE%\.local\bin
-    - clang-format 22.1.8 through uv, the one version the pre-commit hook and CI's format gate accept, first on the
+    - clang-format 23.1.5 through uv, the one version the pre-commit hook and CI's format gate accept, first on the
       PATH and, through MSYS2's ~/.bash_profile, ahead of the clang-format MSYS2's clang package carries
     - the repo's git hooks (core.hooksPath .githooks) and the VS Code extensions .vscode/extensions.json recommends
     - no training environment: the NNUE trainers live in reckless-technology/nnue-training, which carries its own
@@ -46,7 +46,7 @@ $ProgressPreference = 'SilentlyContinue'
 Set-Location (Split-Path -Parent $PSScriptRoot)
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$clangFormatVersion = '22.1.8'   # CI's format gate (.github/workflows/ci.yml) and the pre-commit hook
+$clangFormatVersion = '23.1.5'   # CI's format gate (.github/workflows/ci.yml) and the pre-commit hook
 $msysPackages = @(
   'mingw-w64-clang-x86_64-clang', 'mingw-w64-clang-x86_64-lld', 'mingw-w64-clang-x86_64-compiler-rt',
   'mingw-w64-clang-x86_64-llvm-tools', 'mingw-w64-clang-x86_64-python', 'mingw-w64-clang-x86_64-gdb',
@@ -116,7 +116,7 @@ function Install-VSCodeExtensions {
   }
 }
 
-# The version a clang-format reports ("clang-format version 22.1.8 (...)"), or '' when it cannot be run.
+# The version a clang-format reports ("clang-format version 23.1.5 (...)"), or '' when it cannot be run.
 function Get-ClangFormatVersion([string]$exe) {
   $line = (& $exe --version 2>$null) | Select-Object -First 1
   if ($line -match 'version (\d+\.\d+\.\d+)') { return $Matches[1] }
@@ -236,7 +236,7 @@ else {
   Add-ToPath $uvBin
 }
 
-# clang-format 22.1.8, the first on the PATH: what the pre-commit hook (run by Git for Windows' bash) and make format
+# clang-format 23.1.5, the first on the PATH: what the pre-commit hook (run by Git for Windows' bash) and make format
 # find. A different version restyles code that is already clean, and the hook then skips its check.
 $cf = Get-Command clang-format -ErrorAction SilentlyContinue | Select-Object -First 1
 $cfVersion = if ($cf) { Get-ClangFormatVersion $cf.Source } else { '' }
@@ -257,7 +257,7 @@ elseif (Get-Command uv -ErrorAction SilentlyContinue) {
 
 # A CLANG64 shell builds its own PATH, which leaves the user's out and puts /clang64/bin first, and MSYS2's clang
 # package carries a clang-format of its own version there: the one make format, the VS Code tasks and a commit made with
-# MSYS2's git would find. The directory of the 22.1.8 found above goes ahead of it in MSYS2's ~/.bash_profile, which a
+# MSYS2's git would find. The directory of the 23.1.5 found above goes ahead of it in MSYS2's ~/.bash_profile, which a
 # login shell reads after /etc/profile has set its PATH - never a directory that holds a clang of its own, which would
 # take the place of CLANG64's.
 function Get-Msys2ClangFormat {
